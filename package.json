@@ -113,7 +113,6 @@
     "@vitest/coverage-v8": "^4.1.12",
     "@vitest/ui": "^4.1.12",
     "autoprefixer": "^10.4.21",
-    "depcheck": "^1.4.7",
     "dotenv": "^17.2.3",
     "eslint": "^9.32.0",
     "eslint-plugin-react-hooks": "^5.2.0",
@@ -133,5 +132,22 @@
     "vite": "^6.4.6",
     "vitest": "^4.1.12",
     "webpack-bundle-analyzer": "^5.2.0"
+  },
+  "overrides": {
+    "@storybook/addon-actions": {
+      "uuid": "^11.1.1"
+    },
+    "@joshwooding/vite-plugin-react-docgen-typescript": {
+      "glob": "^14.0.6"
+    },
+    "workbox-build": {
+      "glob": "^14.0.6"
+    },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.5"
+    },
+    "@lovable.dev/mcp-js": {
+      "esbuild": "^0.28.1"
+    }
   }
 }
