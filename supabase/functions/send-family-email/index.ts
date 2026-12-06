@@ -3,6 +3,7 @@ import { Resend } from "npm:resend@2.0.0";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { validateJWT, getUserClient, getServiceClient, createUnauthorizedResponse, createForbiddenResponse } from '../_shared/auth-validator.ts';
+import { getSecretKey } from '../_shared/supabase-keys.ts';
 
 // Rate limiting for bulk emails (in-memory, resets on function restart)
 const rateLimitStore = new Map<string, { count: number; resetTime: number }>();
@@ -212,7 +213,7 @@ serve(async (req) => {
 
     // Log activity to user_activity_logs using service role
     try {
-      const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+      const serviceRoleKey = getSecretKey();
       if (serviceRoleKey) {
         const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
         await supabaseAdmin.from('user_activity_logs').insert({

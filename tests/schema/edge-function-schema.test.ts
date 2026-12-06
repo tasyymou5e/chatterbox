@@ -34,7 +34,7 @@ import {
 // Skip if no Supabase credentials
 const hasSupabaseCredentials = !!(
   (process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL) &&
-  process.env.SUPABASE_SERVICE_ROLE_KEY
+  (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY)
 );
 
 describe.skipIf(!hasSupabaseCredentials)('Edge Function Schema Validation', () => {

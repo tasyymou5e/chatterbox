@@ -76,7 +76,7 @@ jobs:
         run: npm run test -- --run tests/rls/
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           
       - name: Upload RLS test results
         uses: actions/upload-artifact@v4
@@ -108,7 +108,7 @@ jobs:
         run: npm run test -- --run tests/schema/
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
           
       - name: Upload schema validation results
         uses: actions/upload-artifact@v4

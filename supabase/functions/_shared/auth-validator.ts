@@ -1,4 +1,5 @@
 import { createClient, SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
+import { getSecretKey, getPublishableKey } from "./supabase-keys.ts";
 
 export interface AuthResult {
   success: boolean;
@@ -27,7 +28,7 @@ export async function validateJWT(req: Request): Promise<AuthResult> {
 
   const supabase = createClient(
     Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_ANON_KEY')!,
+    getPublishableKey(),
     { global: { headers: { Authorization: authHeader } } }
   );
 
@@ -90,7 +91,7 @@ export async function validateAdminJWT(req: Request): Promise<AdminAuthResult> {
 export function getServiceClient(): SupabaseClient {
   return createClient(
     Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+    getSecretKey()
   );
 }
 
@@ -101,7 +102,7 @@ export function getServiceClient(): SupabaseClient {
 export function getUserClient(authHeader: string): SupabaseClient {
   return createClient(
     Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_ANON_KEY')!,
+    getPublishableKey(),
     { global: { headers: { Authorization: authHeader } } }
   );
 }

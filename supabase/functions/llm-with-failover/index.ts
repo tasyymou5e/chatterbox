@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { validateJWT, createUnauthorizedResponse } from '../_shared/auth-validator.ts';
+import { getSecretKey } from '../_shared/supabase-keys.ts';
 
 interface FailoverConfig {
   id: string;
@@ -32,7 +33,7 @@ interface ProviderConfig {
 }
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+const SUPABASE_SECRET_KEY = getSecretKey();
 
 serve(async (req) => {
   const corsHeaders = getCorsHeaders(req.headers.get('origin'));
@@ -63,7 +64,7 @@ serve(async (req) => {
     });
 
   try {
-    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SECRET_KEY);
     const body = await req.json() as LLMCallRequest;
     const { provider, model, messages, max_tokens = 1024, temperature = 0.7, function_name = 'unknown' } = body;
 

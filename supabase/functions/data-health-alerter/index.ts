@@ -14,6 +14,7 @@ import { sendEmailNonBlocking } from "../_shared/email-sender.ts";
 import { dataHealthAlertTemplate, type DataHealthAlertData } from "../_shared/email-templates.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { validateSchedulerSecret, createSchedulerUnauthorizedResponse } from "../_shared/scheduler-validator.ts";
+import { getSecretKey } from "../_shared/supabase-keys.ts";
 
 // Alert thresholds and cooldowns
 const THRESHOLDS = {
@@ -67,7 +68,7 @@ async function handler(req: Request): Promise<Response> {
   try {
     // Initialize Supabase client with service role for admin operations
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabaseServiceKey = getSecretKey();
     
     const supabase = createClient(supabaseUrl, supabaseServiceKey, {
       auth: { persistSession: false }

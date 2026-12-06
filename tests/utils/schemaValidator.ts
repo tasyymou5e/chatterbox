@@ -70,11 +70,11 @@ export interface SchemaValidationWarning {
  */
 export function createSchemaValidationClient(): SupabaseClient {
   const supabaseUrl = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   if (!supabaseUrl || !supabaseKey) {
     throw new Error(
-      'Missing Supabase credentials. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY environment variables.'
+      'Missing Supabase credentials. Set SUPABASE_URL and SUPABASE_SECRET_KEY environment variables.'
     );
   }
 

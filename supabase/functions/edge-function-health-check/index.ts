@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1'
 import { getCorsHeaders } from '../_shared/cors.ts'
 import { validateSchedulerSecret, createSchedulerUnauthorizedResponse } from '../_shared/scheduler-validator.ts';
+import { getSecretKey } from '../_shared/supabase-keys.ts';
 
 /**
  * Edge Function Health Check with Automatic Recovery
@@ -74,7 +75,7 @@ const EDGE_FUNCTIONS: FunctionConfig[] = [
 ];
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') || 'https://lxuqfgbukrrickanmmic.supabase.co';
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
+const SUPABASE_SECRET_KEY = getSecretKey();
 const FUNCTION_TIMEOUT_MS = 10000;
 const WARMUP_RETRY_DELAY_MS = 2000;
 const WARMUP_MAX_RETRIES = 3;
@@ -100,7 +101,7 @@ serve(async (req) => {
   }
 
   try {
-    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SECRET_KEY);
     
     let checkType = 'scheduled';
     let specificFunctions: string[] | null = null;

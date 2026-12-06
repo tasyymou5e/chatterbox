@@ -3,10 +3,11 @@ import type { Database } from '@/integrations/supabase/types';
 
 // Use environment variables with fallback for backwards compatibility
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || "https://lxuqfgbukrrickanmmic.supabase.co";
-const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx4dXFmZ2J1a3JyaWNrYW5tbWljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYzOTQyMTgsImV4cCI6MjA3MTk3MDIxOH0.OonibLO1o5uCtVX2EHeCLCWcBbF64oYGmE4IK1ZfcQE";
+const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_u8IZC50r5OU-Ws2Pu_arqQ_cz-nWogs";
 
 // Service role key should be set in environment variables for tests
-const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+// Secret key (sb_secret_...). SUPABASE_SERVICE_ROLE_KEY is still read for a local stack.
+const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 
 /**
  * Create an anonymous Supabase client (no authentication)
@@ -20,10 +21,10 @@ export function getAnonClient(): SupabaseClient<Database> {
  * WARNING: This bypasses RLS - only use for test setup/cleanup
  */
 export function getServiceRoleClient(): SupabaseClient<Database> {
-  if (!SUPABASE_SERVICE_ROLE_KEY) {
-    throw new Error('SUPABASE_SERVICE_ROLE_KEY not set in environment');
+  if (!SUPABASE_SECRET_KEY) {
+    throw new Error('SUPABASE_SECRET_KEY not set in environment');
   }
-  return createClient<Database>(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  return createClient<Database>(SUPABASE_URL, SUPABASE_SECRET_KEY, {
     auth: {
       autoRefreshToken: false,
       persistSession: false,

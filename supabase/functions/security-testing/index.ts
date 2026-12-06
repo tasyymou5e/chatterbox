@@ -8,6 +8,7 @@ import {
   createUnauthorizedResponse,
   createForbiddenResponse
 } from '../_shared/auth-validator.ts';
+import { getPublishableKey } from '../_shared/supabase-keys.ts';
 
 const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
 
@@ -169,7 +170,7 @@ async function validateTestEnvironment(supabase: any): Promise<{ success: boolea
     
     // Check auth configuration
     try {
-      const anonClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!);
+      const anonClient = createClient(supabaseUrl, getPublishableKey());
       const { data: authSettings } = await anonClient.auth.getSession();
       console.log('✅ Auth client: OK');
     } catch (authError) {
@@ -349,7 +350,7 @@ async function testRLSPolicies(supabase: any): Promise<SecurityTest[]> {
     'rls_policy',
     'high',
     async () => {
-      const anonClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!);
+      const anonClient = createClient(supabaseUrl, getPublishableKey());
       const { data, error } = await anonClient.from('profiles').select('id, user_id');
       
       if (error || (data && data.length === 0)) {
@@ -407,7 +408,7 @@ async function testRLSPolicies(supabase: any): Promise<SecurityTest[]> {
         
         await new Promise(resolve => setTimeout(resolve, 2000));
         
-        const testClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!);
+        const testClient = createClient(supabaseUrl, getPublishableKey());
         
         await testClient.auth.signInWithPassword({
           email: testEmail,
@@ -452,7 +453,7 @@ async function testAuthenticationSecurity(supabase: any): Promise<SecurityTest[]
     'authentication',
     'critical',
     async () => {
-      const fakeClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      const fakeClient = createClient(supabaseUrl, getPublishableKey(), {
         global: {
           headers: {
             Authorization: 'Bearer invalid_token_here'
@@ -530,7 +531,7 @@ async function testDataAccessSecurity(supabase: any): Promise<SecurityTest[]> {
     'data_access',
     'high',
     async () => {
-      const anonClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!);
+      const anonClient = createClient(supabaseUrl, getPublishableKey());
       
       const { error } = await anonClient
         .from('security_audit_logs')

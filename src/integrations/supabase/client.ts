@@ -5,7 +5,7 @@ import { brokeredPreviewStorage } from './previewAuthStorage';
 
 // Use environment variables with fallback for backwards compatibility
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL || "https://lxuqfgbukrrickanmmic.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx4dXFmZ2J1a3JyaWNrYW5tbWljIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTYzOTQyMTgsImV4cCI6MjA3MTk3MDIxOH0.OonibLO1o5uCtVX2EHeCLCWcBbF64oYGmE4IK1ZfcQE";
+const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_u8IZC50r5OU-Ws2Pu_arqQ_cz-nWogs";
 
 // Validate environment variables are present
 if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
